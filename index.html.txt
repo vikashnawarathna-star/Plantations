@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Evolution of Plantation Crops</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ============================================
+           CSS VARIABLES & THEME SYSTEM
+           ============================================ */
+        :root {
+            --primary-green: #2d5a27;
+            --secondary-green: #4a7c43;
+            --accent-brown: #8b6914;
+            --light-brown: #d4a574;
+            --cream: #f5f0e8;
+            --dark-bg: #1a1a1a;
+            --dark-card: #2d2d2d;
+            --text-dark: #2c2416;
+            --text-light: #f5f0e8;
+            --text-muted: #6b5b4f;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+            --border-radius: 12px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: var(--dark-bg);
+            --bg-secondary: var(--dark-card);
+            --text-primary: var(--text-light);
+            --text-secondary: #b8a99a;
+            --card-bg: var(--dark-card);
+            --border-color: #3d3d3d;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: var(--cream);
+            --bg-secondary: #ffffff;
+            --text-primary: var(--text-dark);
+            --text-secondary: var(--text-muted);
+            --card-bg: #ffffff;
+            --border-color: #e0d5c7;
+        }
+
+        /* ============================================
+           RESET & BASE STYLES
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(245, 240, 232, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(26, 26, 26, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.5rem 0;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #1a3a17 0%, #2d5a27 50%, #4a7c43 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="3" fill="rgba(255,255,255,0.08)"/><circle cx="40" cy="80" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="60" cy="60" r="1.5" fill="rgba(255,255,255,0.06)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--light-brown);
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--light-brown);
+            color: var(--text-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .hero-cta:hover {
+            background: transparent;
+            color: #fff;
+            border-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.7);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ============================================
+           SECTION STYLES
+           ============================================ */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .section-header.visible {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--secondary-green);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* ============================================
+           INTRODUCTION SECTION
+           ============================================ */
+        .intro-section {
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(45, 90, 39, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .intro-text {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .intro-text.visible {
+            animation: fadeInLeft 0.8s ease-out forwards;
+        }
+
+        .intro-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .intro-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .intro-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .intro-visual {
+            position: relative;
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        .intro-visual.visible {
+            animation: fadeInRight 0.8s ease-out forwards;
+        }
+
+        .image-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            padding: 2rem;
+            color: #fff;
+        }
+
+        /* ============================================
+           CROP CARDS
+           ============================================ */
+        .crops-section {
+            background: var(--bg-primary);
+        }
+
+        .crops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .crop-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .crop-card.visible {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .crop-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .crop-image {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crop-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .crop-card:hover .crop-image img {
+            transform: scale(1.1);
+        }
+
+        .crop-icon {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .crop-content {
+            padding: 1.5rem;
+        }
+
+        .crop-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .crop-origin {
+            display: inline-block;
+            background: rgba(45, 90, 39, 0.1);
+            color: var(--primary-green);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .crop-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .crop-meta {
+            display: flex;
+            gap: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .crop-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .crop-meta-item i {
+            color: var(--secondary-green);
+        }
+
+        /* ============================================
+           TIMELINE SECTION
+           ============================================ */
+        .timeline-section {
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-green), var(--light-brown));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .timeline-item.visible {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            margin-right: 55%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 55%;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: var(--bg-primary);
+            border: 4px solid var(--primary-green);
+            border-radius: 50%;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover .timeline-dot {
+            background: var(--primary-green);
+            transform: translateX(-50%) scale(1.2);
+            box-shadow: 0 0 0 8px rgba(45, 90, 39, 0.2);
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 40%;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            width: 15px;
+            height: 15px;
+            background: var(--card-bg);
+            transform: rotate(45deg);
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -8px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -8px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .timeline-year {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           GALLERY SECTION
+           ============================================ */
+        .gallery-section {
+            background: var(--bg-primary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .gallery-item.visible {
+            animation: scaleIn 0.5s ease-out forwards;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           CONCLUSION SECTION
+           ============================================ */
+        .conclusion-section {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: #fff;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .conclusion-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/></svg>');
+            background-size: 200px;
+        }
+
+        .conclusion-section .section-title {
+            color: #fff;
+        }
+
+        .conclusion-section .section-desc {
+            color: rgba(255,255,255,0.9);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .conclusion-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .conclusion-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
+        }
+
+        .conclusion-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .conclusion-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--light-brown);
+        }
+
+        .conclusion-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .conclusion-card p {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.85);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background: var(--dark-bg);
+            color: #fff;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--light-brown);
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: #fff;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--light-brown);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--light-brown);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           BACK TO TOP BUTTON
+           ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-green);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary-green);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+           ============================================ */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 70px;
+                margin-right: 0;
+                text-align: left;
+                width: calc(100% - 70px);
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -8px;
+                right: auto;
+                border-right: none;
+                border-top: none;
+                border-left: 1px solid var(--border-color);
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .crops-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .intro-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .conclusion-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        /* Mobile menu overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            transform: translateX(100%);
+            transition: var(--transition);
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--text-primary);
+        }
+
+        .mobile-menu .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Loading animation for images */
+        .skeleton {
+            background: linear-gradient(90deg, var(--border-color) 25%, var(--bg-secondary) 50%, var(--border-color) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Plantation Heritage</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#intro">Introduction</a></li>
+                <li><a href="#crops">Crops</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-btn" id="closeMenuBtn"><i class="fas fa-times"></i></button>
+        <a href="#home">Home</a>
+        <a href="#intro">Introduction</a>
+        <a href="#crops">Crops</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#conclusion">Conclusion</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-seedling"></i> Agricultural Heritage of Sri Lanka
+            </div>
+            <h1>The Evolution of <span>Plantation Crops</span></h1>
+            <p class="hero-subtitle">
+                Journey through centuries of agricultural transformation, from colonial origins to modern sustainable practices that shaped nations and economies.
+            </p>
+            <a href="#intro" class="hero-cta">
+                Explore the History <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down fa-2x"></i>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro-section" id="intro">
+        <div class="intro-grid">
+            <div class="intro-text">
+                <span class="section-tag">Overview</span>
+                <h2>The Foundation of Plantation Agriculture</h2>
+                <p>
+                    Plantation agriculture represents one of the most significant transformations in global food systems and economies. Emerging during the colonial era, these large-scale agricultural enterprises became the backbone of tropical economies, particularly in regions like Sri Lanka, India, and Southeast Asia.
+                </p>
+                <p>
+                    The introduction of cash crops such as tea, rubber, coffee, and spices fundamentally altered landscapes, labor systems, and trade routes. These crops not only generated immense wealth but also shaped cultural identities, social structures, and environmental policies that continue to influence us today.
+                </p>
+                <div class="intro-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Major Crops</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Years of History</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">$2B+</div>
+                        <div class="stat-label">Annual Exports</div>
+                    </div>
+                </div>
+            </div>
+            <div class="intro-visual">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1591086700348-d14f6d49b01a?w=600&h=400&fit=crop" alt="Tea plantation landscape" loading="lazy">
+                    <div class="image-overlay">
+                        <h3>Lush Green Estates</h3>
+                        <p>Sri Lanka's central highlands</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crops Section -->
+    <section class="crops-section" id="crops">
+        <div class="section-header">
+            <span class="section-tag">Plantation Crops</span>
+            <h2 class="section-title">Six Crops That Changed History</h2>
+            <p class="section-desc">
+                From the misty hills of Ceylon to the tropical lowlands, discover how these crops transformed Sri Lanka into an agricultural powerhouse.
+            </p>
+        </div>
+
+        <div class="crops-grid">
+            <!-- Tea -->
+            <article class="crop-card">
+                <div class="crop-image">
+                    <img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=400&h=300&fit=crop" alt="Tea leaves" loading="lazy">
+                    <div class="crop-icon">🍵</div>
+                </div>
+                <div class="crop-content">
+                    <h3>Tea</h3>
+                    <span class="crop-origin">Origin: China • Camellia sinensis</span>
+                    <p>
+                        Introduced to Sri Lanka in 1867 by James Taylor, tea transformed the island's economy after the coffee blight. Today, Ceylon Tea is renowned worldwide for its distinct flavor profiles, from the bold low-grown varieties to the delicate high-grown teas of Nuwara Eliya.
+                    </p>
+                    <div class="crop-meta">
+                        <span class="crop-meta-item"><i class="fas fa-calendar"></i> 1867</span>
+                        <span class="crop-meta-item"><i class="fas fa-map-marker-alt"></i> Central Highlands</span>
+                        <span class="crop-meta-item"><i class="fas fa-chart-line"></i> #1 Export</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Rubber -->
+            <article class="crop-card">
+                <div class="crop-image">
+                    <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400&h=300&fit=crop" alt="Rubber tree" loading="lazy">
+                    <div class="crop-icon">🌳</div>
+                </div>
+                <div class="crop-content">
+                    <h3>Rubber</h3>
+                    <span class="crop-origin">Origin: Brazil • Hevea brasiliensis</span>
+                    <p>
+                        Introduced in 1876 by Henry Wickham, rubber became crucial during the industrial revolution. Sri Lanka's wet zone provides ideal conditions for rubber cultivation, making it one of the leading producers of high-quality natural rubber in Asia.
+                    </p>
+                    <div class="crop-meta">
+                        <span class="crop-meta-item"><i class="fas fa-calendar"></i> 1876</span>
+                        <span class="crop-meta-item"><i class="fas fa-map-marker-alt"></i> Wet Zone</span>
+                        <span class="crop-meta-item"><i class="fas fa-industry"></i> Industrial</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Coconut -->
+            <article class="crop-card">
+                <div class="crop-image">
+                    <img src="https://images.unsplash.com/photo-1544376798-89aa6b82c6cd?w=400&h=300&fit=crop" alt="Coconut palms" loading="lazy">
+                    <div class="crop-icon">🥥</div>
+                </div>
+                <div class="crop-content">
+                    <h3>Coconut</h3>
+                    <span class="crop-origin">Origin: Indo-Malaysia • Cocos nucifera</span>
+                    <p>
+                        Cultivated for over 1,000 years in Sri Lanka, the coconut palm is called the "Tree of Life." Every part of the tree is utilized—from copra and coconut oil to coir and shell crafts. The coastal "Coconut Triangle" remains the heart of production.
+                    </p>
+                    <div class="crop-meta">
+                        <span class="crop-meta-item"><i class="fas fa-calendar"></i> Ancient</span>
+                        <span class="crop-meta-item"><i class="fas fa-map-marker-alt"></i> Coastal Belt</span>
+                        <span class="crop-meta-item"><i class="fas fa-home"></i> Versatile</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Coffee -->
+            <article class="crop-card">
+                <div class="crop-image">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&h=300&fit=crop" alt="Coffee beans" loading="lazy">
+                    <div class="crop-icon">☕</div>
+                </div>
+                <div class="crop-content">
+                    <h3>Coffee</h3>
+                    <span class="crop-origin">Origin: Ethiopia • Coffea arabica</span>
+                    <p>
+                        Coffee was Sri Lanka's first major plantation crop, introduced by the Dutch in the 18th century. Though devastated by the Hemileia vastatrix fungus in the 1870s, coffee is experiencing a renaissance with specialty Arabica cultivation in the hills.
+                    </p>
+                    <div class="crop-meta">
+                        <span class="crop-meta-item"><i class="fas fa-calendar"></i> 1820s</span>
+                        <span class="crop-meta-item"><i class="fas fa-map-marker-alt"></i> Hill Country</span>
+                        <span class="crop-meta-item"><i class="fas fa-redo"></i> Revival</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cocoa -->
+            <article class="crop-card">
+                <div class="crop-image">
+                    <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&h=300&fit=crop" alt="Cocoa pods" loading="lazy">
+                    <div class="crop-icon">🍫</div>
+                </div>
+                <div class="crop-content">
+                    <h3>Cocoa</h3>
+                    <span class="crop-origin">Origin: Amazon • Theobroma cacao</span>
+                    <p>
+                        Introduced in the early 1800s, cocoa thrives in Sri Lanka's humid tropical climate. Often grown as an intercrop with coconut, it provides additional income for smallholders. The island produces fine flavor cocoa prized by artisan chocolatiers.
+                    </p>
+                    <div class="crop-meta">
+                        <span class="crop-meta-item"><i class="fas fa-calendar"></i> 1834</span>
+                        <span class="crop-meta-item"><i class="fas fa-map-marker-alt"></i> Low Country</span>
+                        <span class="crop-meta-item"><i class="fas fa-hand-holding-heart"></i> Fine Flavor</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cinchona -->
+            <article class="crop-card">
+                <div class="crop-image">
+                    <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=400&h=300&fit=crop" alt="Forest plants" loading="lazy">
+                    <div class="crop-icon">🌿</div>
+                </div>
+                <div class="crop-content">
+                    <h3>Cinchona</h3>
+                    <span class="crop-origin">Origin: Andes • Cinchona officinalis</span>
+                    <p>
+                        Introduced in 1860, cinchona was cultivated for quinine—the vital antimalarial compound. Though synthetic alternatives reduced demand, it remains historically significant as one of the earliest pharmaceutical crops and a testament to botanical exploration.
+                    </p>
+                    <div class="crop-meta">
+                        <span class="crop-meta-item"><i class="fas fa-calendar"></i> 1860</span>
+                        <span class="crop-meta-item"><i class="fas fa-map-marker-alt"></i> High Elevations</span>
+                        <span class="crop-meta-item"><i class="fas fa-pills"></i> Medicinal</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="section-header">
+            <span class="section-tag">Historical Journey</span>
+            <h2 class="section-title">Timeline of Plantation History</h2>
+            <p class="section-desc">
+                Key milestones that shaped the plantation industry in Sri Lanka and beyond.
+            </p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1824</div>
+                    <div class="timeline-title">Coffee Era Begins</div>
+                    <div class="timeline-desc">The British establish the first commercial coffee plantations in the Kandyan hills, marking the beginning of large-scale plantation agriculture in Ceylon.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1834</div>
+                    <div class="timeline-title">Cocoa Introduction</div>
+                    <div class="timeline-desc">Cocoa is introduced to Sri Lanka from the Americas, beginning its journey as an important intercrop in coconut and rubber plantations.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1860</div>
+                    <div class="timeline-title">Cinchona Cultivation</div>
+                    <div class="timeline-desc">Cinchona trees are planted in the highlands to produce quinine, revolutionizing malaria treatment across the British Empire.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1867</div>
+                    <div class="timeline-title">Tea Revolution</div>
+                    <div class="timeline-desc">James Taylor establishes the first tea estate in Loolecondera, Kandy. This marks the beginning of Ceylon's transformation into a tea-producing giant.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1876</div>
+                    <div class="timeline-title">Rubber Arrives</div>
+                    <div class="timeline-desc">Henry Wickham brings rubber seeds from Brazil. The first rubber seedlings are planted in the Henarathgoda Botanical Gardens.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1880s</div>
+                    <div class="timeline-title">Coffee Blight</div>
+                    <div class="timeline-desc">The devastating coffee leaf rust (Hemileia vastatrix) destroys the coffee industry, forcing planters to switch to tea and rubber.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1892</div>
+                    <div class="timeline-title">Tea Research</div>
+                    <div class="timeline-desc">The Tea Research Institute is established to improve cultivation techniques and develop new varieties suited to Ceylon's diverse microclimates.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1960s</div>
+                    <div class="timeline-title">Nationalization</div>
+                    <div class="timeline-desc">Major plantation companies are nationalized, leading to state management and later, privatization and worker-owned models.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">1992</div>
+                    <div class="timeline-title">Privatization</div>
+                    <div class="timeline-desc">Plantations are handed over to regional plantation companies, introducing modern management while preserving traditional expertise.</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-year">2020s</div>
+                    <div class="timeline-title">Sustainable Future</div>
+                    <div class="timeline-desc">Modern plantations adopt organic farming, fair trade certification, and climate-resilient practices to ensure sustainable production.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <span class="section-tag">Visual Journey</span>
+            <h2 class="section-title">Plantation Gallery</h2>
+            <p class="section-desc">
+                Glimpses of life and landscapes across Sri Lanka's historic plantations.
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1591086700348-d14f6d49b01a?w=400&h=300&fit=crop" alt="Tea pickers" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Tea Pickers</h4>
+                    <p>Nuwara Eliya, Central Province</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&h=300&fit=crop" alt="Rubber tapping" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Rubber Tapping</h4>
+                    <p>Early morning collection</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544376798-89aa6b82c6cd?w=400&h=300&fit=crop" alt="Coconut plantation" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Coconut Triangle</h4>
+                    <p>North Western Province</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=400&h=300&fit=crop" alt="Coffee roasting" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Artisan Coffee</h4>
+                    <p>Specialty roasting process</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&h=300&fit=crop" alt="Cocoa processing" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Cocoa Drying</h4>
+                    <p>Traditional sun-drying method</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&h=300&fit=crop" alt="Plantation landscape" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Highland Estates</h4>
+                    <p>Misty morning views</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section class="conclusion-section" id="conclusion">
+        <div class="section-header">
+            <span class="section-tag" style="color: var(--light-brown);">Looking Forward</span>
+            <h2 class="section-title">The Legacy Continues</h2>
+            <p class="section-desc">
+                The story of plantation crops is far from over. As we face climate change and shifting global markets, these historic crops continue to evolve, blending tradition with innovation.
+            </p>
+        </div>
+
+        <div class="conclusion-cards">
+            <div class="conclusion-card">
+                <i class="fas fa-leaf"></i>
+                <h4>Sustainability</h4>
+                <p>Modern plantations embrace organic methods, biodiversity conservation, and carbon-neutral practices for a greener future.</p>
+            </div>
+            <div class="conclusion-card">
+                <i class="fas fa-users"></i>
+                <h4>Community</h4>
+                <p>Fair trade initiatives and worker welfare programs ensure that plantation communities thrive alongside the crops.</p>
+            </div>
+            <div class="conclusion-card">
+                <i class="fas fa-globe"></i>
+                <h4>Global Reach</h4>
+                <p>From Ceylon Tea to Sri Lankan rubber, these crops continue to command respect in international markets.</p>
+            </div>
+            <div class="conclusion-card">
+                <i class="fas fa-flask"></i>
+                <h4>Innovation</h4>
+                <p>Research into disease-resistant varieties and precision agriculture ensures the industry's longevity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><i class="fas fa-leaf"></i> Plantation Heritage</h3>
+                <p>Preserving and celebrating the rich agricultural history of Sri Lanka's plantation crops. From the misty hills to the tropical coasts, our story continues to grow.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#intro"><i class="fas fa-chevron-right"></i> Introduction</a></li>
+                    <li><a href="#crops"><i class="fas fa-chevron-right"></i> Crops</a></li>
+                    <li><a href="#timeline"><i class="fas fa-chevron-right"></i> Timeline</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Crops</h4>
+                <ul>
+                    <li><a href="#crops"><i class="fas fa-chevron-right"></i> Tea</a></li>
+                    <li><a href="#crops"><i class="fas fa-chevron-right"></i> Rubber</a></li>
+                    <li><a href="#crops"><i class="fas fa-chevron-right"></i> Coconut</a></li>
+                    <li><a href="#crops"><i class="fas fa-chevron-right"></i> Coffee</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Research Papers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Photo Archives</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Visit Estates</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p> The Evolution of Plantation Crops. Crafted with <i class="fas fa-heart" style="color: var(--light-brown);"></i> for educational purposes.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // DOM ELEMENTS
+        // ============================================
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const backToTop = document.getElementById('backToTop');
+        const navbar = document.querySelector('.navbar');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        // ============================================
+        // THEME TOGGLE (Light/Dark Mode)
+        // ============================================
+        // Check for saved theme preference or default to light
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', currentTheme);
+        updateThemeIcon(currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // ============================================
+        // MOBILE MENU
+        // ============================================
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenuBtn.addEventListener('click', closeMobileMenu);
+
+        // Close menu when clicking on links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ============================================
+        // SCROLL EFFECTS
+        // ============================================
+        
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = 'var(--shadow)';
+            }
+
+            // Back to top button visibility
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            // Update active nav link
+            updateActiveNavLink();
+        });
+
+        // Back to top functionality
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // ACTIVE NAVIGATION HIGHLIGHTING
+        // ============================================
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+
+                if (scrollPos >= top && scrollPos < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        // ============================================
+        // INTERSECTION OBSERVER FOR ANIMATIONS
+        // ============================================
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optionally unobserve after animation
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.section-header, .intro-text, .intro-visual, .crop-card, .timeline-item, .gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Stagger animation for crop cards
+        const cropCards = document.querySelectorAll('.crop-card');
+        cropCards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Stagger animation for timeline items
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.15}s`;
+        });
+
+        // Stagger animation for gallery items
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // ============================================
+        // PARALLAX EFFECT FOR HERO
+        // ============================================
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const heroContent = document.querySelector('.hero-content');
+            
+            if (hero && scrolled < window.innerHeight) {
+                heroContent.style.transform = `translateY(${scrolled * 0.4}px)`;
+                heroContent.style.opacity = 1 - (scrolled / window.innerHeight);
+            }
+        });
+
+        // ============================================
+        // GALLERY LIGHTBOX (Simple implementation)
+        // ============================================
+        const galleryImages = document.querySelectorAll('.gallery-item');
+        
+        galleryImages.forEach(item => {
+            item.addEventListener('click', function() {
+                const img = this.querySelector('img');
+                const title = this.querySelector('h4').textContent;
+                
+                // Create lightbox
+                const lightbox = document.createElement('div');
+                lightbox.style.cssText = `
+                    position: fixed;
+                    inset: 0;
+                    background: rgba(0,0,0,0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 10000;
+                    padding: 2rem;
+                    cursor: pointer;
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                `;
+                
+                lightbox.innerHTML = `
+                    <div style="text-align: center; max-width: 90%;">
+                        <img src="${img.src}" alt="${title}" style="max-width: 100%; max-height: 80vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+                        <h3 style="color: #fff; margin-top: 1rem; font-family: 'Playfair Display', serif;">${title}</h3>
+                        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">Click anywhere to close</p>
+                    </div>
+                `;
+                
+                document.body.appendChild(lightbox);
+                document.body.style.overflow = 'hidden';
+                
+                // Trigger fade in
+                requestAnimationFrame(() => {
+                    lightbox.style.opacity = '1';
+                });
+                
+                lightbox.addEventListener('click', () => {
+                    lightbox.style.opacity = '0';
+                    setTimeout(() => {
+                        lightbox.remove();
+                        document.body.style.overflow = '';
+                    }, 300);
+                });
+            });
+        });
+
+        // ============================================
+        // SCROLL INDICATOR
+        // ============================================
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            document.getElementById('intro').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ============================================
+        // PERFORMANCE: Lazy load images optimization
+        // ============================================
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        img.classList.remove('skeleton');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img').forEach(img => {
+                // Add skeleton loading class
+                img.classList.add('skeleton');
+                imageObserver.observe(img);
+            });
+        }
+
+        // ============================================
+        // KEYBOARD NAVIGATION
+        // ============================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu();
+                // Close lightbox if open
+                const lightbox = document.querySelector('[style*="z-index: 10000"]');
+                if (lightbox) lightbox.click();
+            }
+        });
+
+        // ============================================
+        // INITIALIZE
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Trigger initial animations for elements in view
+            setTimeout(() => {
+                updateActiveNavLink();
+            }, 100);
+            
+            console.log('🌿 Plantation Heritage website loaded successfully!');
+        });
+    </script>
+</body>
+</html>
